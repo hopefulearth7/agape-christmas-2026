@@ -162,7 +162,7 @@ button{font-family:inherit}
 .when{margin:14px 0 0;font-size:16px;font-weight:700;color:var(--gold-hi);letter-spacing:-.01em}
 .where{margin:5px 0 0;font-size:13.5px;color:var(--dim)}
 .hero-cta{margin-top:22px}
-.cue{margin-top:28px;font-family:var(--deco);font-size:11px;letter-spacing:.3em;
+.cue{margin-top:34px;font-family:var(--deco);font-size:11px;letter-spacing:.3em;
   color:var(--gold-dk)}
 .cue::after{content:'';display:block;width:1px;height:28px;margin:8px auto 0;
   background:linear-gradient(180deg,var(--gold-dk),transparent);
@@ -438,9 +438,6 @@ body.locked .fab{transform:translate(-50%,130%)}
     <p class="hday hv">2026. 12. 25 &nbsp;Christmas Day</p>
     <p class="when hv">2026. 12. 25 (금) 오후 3시</p>
     <p class="where hv">아가페주사랑교회 글로리홀</p>
-    <div class="hero-cta hv">
-      <button type="button" class="btn slim" id="heroBtn">연회 초대에 응하기</button>
-    </div>
     <div class="cue hv">SCROLL</div>
   </div>
 </header>
@@ -776,7 +773,6 @@ body.locked .fab{transform:translate(-50%,130%)}
     setTimeout(function(){ $('f-name').focus({ preventScroll: true }); }, reduce ? 0 : 600);
   }
   $('fabBtn').addEventListener('click', goForm);
-  $('heroBtn').addEventListener('click', goForm);
 
   /* 주소 : data-address 를 채우면 문구·지도·복사가 함께 동작 */
   var addrEl = $('addr');
