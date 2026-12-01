@@ -599,11 +599,13 @@ body.locked .fab{transform:translate(-50%,130%)}
     </div>
 
     <div class="highlight r">
-      입력하신 개인정보는 따로 저장되지 않습니다
-      <small>이름과 연락처는 참석 안내에만 쓰입니다</small>
+      입력하신 개인정보는 행사 종료 후 파기됩니다
+      <small>이름과 연락처는 참석 안내 외의 용도로 쓰지 않습니다</small>
     </div>
 
-    <form class="r" id="rsvpForm" novalidate>
+    <!-- Apps Script 웹앱 주소를 data-endpoint 에 넣으면 그때부터 신청이 시트에 쌓인다.
+         비어 있으면 아무데도 보내지 않고 완료 화면만 뜬다. backend/apps-script.gs 참고 -->
+    <form class="r" id="rsvpForm" novalidate data-endpoint="">
       <div class="field">
         <label for="f-name">이름 <span>*</span></label>
         <input type="text" id="f-name" name="name" placeholder="성함을 입력해주세요"
@@ -804,6 +806,22 @@ body.locked .fab{transform:translate(-50%,130%)}
     var res = validate({ name: $('f-name').value, phone: phone.value, agree: $('f-agree').checked });
     ['name','phone','agree'].forEach(function(k){ paint(k, res.errors[k]); });
     if (!res.ok) { $('f-' + Object.keys(res.errors)[0]).focus(); return; }
+    var endpoint = (form.dataset.endpoint || '').trim();
+    if (endpoint) {
+      /* Apps Script 는 CORS 헤더를 주지 않는다. text/plain 으로 보내면
+         preflight 없이 전달되고, 응답은 읽지 않는다. */
+      fetch(endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          name: $('f-name').value.trim(),
+          phone: phone.value.trim(),
+          withWhom: $('f-with').value.trim()
+        })
+      }).catch(function(){});
+    }
+
     $('done').classList.add('open');
     $('doneClose').focus();
     form.reset();
