@@ -127,12 +127,15 @@ button{font-family:inherit}
   background:linear-gradient(90deg,var(--gold-dk),var(--gold-hi))}
 
 /* ══ 1 히어로 : 첫 화면에 타이틀·일시·버튼이 모두 보인다 ══ */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;
+.hero{position:relative;display:flex;flex-direction:column;
+  min-height:calc(min(100vw,480px) * 1.3312 + 56px);
   align-items:center;justify-content:center;text-align:center;
-  padding:calc(64px + env(safe-area-inset-top)) 22px calc(104px + env(safe-area-inset-bottom));
-  background:url('assets/bg-hero.jpg') center top/cover no-repeat,#EFE4F0}
-.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22%;
-  background:linear-gradient(180deg,transparent,rgba(251,245,234,.9) 72%,var(--cream) 100%)}
+  padding:calc(60px + env(safe-area-inset-top)) 22px 30px;
+  background:url('assets/bg-hero.jpg') center top/100% auto no-repeat,#E2D3E7}
+/* 배경이 끝나는 자리에서 크림색으로 자연스럽게 넘긴다 */
+.hero::after{content:'';position:absolute;left:0;right:0;
+  top:calc(min(100vw,480px) * 1.3312 - 70px);height:70px;
+  background:linear-gradient(180deg,rgba(226,211,231,0),#E2D3E7 72%)}
 .hero>*{position:relative;z-index:1}
 .title-logo{width:min(94%,400px);margin:0 auto;
   filter:drop-shadow(0 3px 14px rgba(43,23,38,.45));
@@ -160,17 +163,25 @@ button{font-family:inherit}
 
 /* ══ 섹션 공통 ══ */
 .sec{position:relative;padding-top:74px;padding-bottom:74px;text-align:center;
-  background-size:cover;background-position:center;overflow:hidden}
+  background-size:100% auto;background-position:center top;background-repeat:no-repeat;
+  overflow:hidden}
+/* 세로 배경 3종은 원본 비율만큼 높이를 잡아 잘리지 않게 한다 */
+#about{min-height:calc(min(100vw,480px) * 1.7758)}
+#location{min-height:calc(min(100vw,480px) * 1.7768)}
+#rsvp{min-height:calc(min(100vw,480px) * 1.3333)}
+/* 가로 배경 2종은 가운데 두고 위아래를 배경색으로 잇는다 */
 .sec>*{position:relative;z-index:1}
 .veil::before{content:'';position:absolute;inset:0;z-index:0}
 .label{font-family:var(--deco);font-size:11px;letter-spacing:.4em;color:var(--gold-dk);
   text-transform:uppercase}
 .stitle{margin:10px 0 0;font-family:var(--serif);font-size:25px;font-weight:700;
-  color:var(--ink);letter-spacing:-.035em;line-height:1.45}
+  color:var(--ink);letter-spacing:-.035em;line-height:1.45;
+  text-shadow:0 1px 10px rgba(255,255,255,.9)}
 .chars span{display:inline-block;opacity:0;transform:translateY(14px);
   transition:opacity .6s var(--e),transform .6s var(--e)}
 .in .chars span{opacity:1;transform:none}
-.sdesc{margin:14px auto 0;max-width:340px;font-size:14.5px;color:var(--body);line-height:1.95}
+.sdesc{margin:14px auto 0;max-width:340px;font-size:14.5px;color:var(--body);line-height:1.95;
+  text-shadow:0 1px 8px rgba(255,255,255,.85)}
 .arch{width:80px;height:44px;margin:0 auto 8px;display:block;fill:none;
   stroke:var(--gold);stroke-width:1.1;stroke-dasharray:134;stroke-dashoffset:134;
   transition:stroke-dashoffset 1.5s var(--e) .1s}
@@ -180,8 +191,14 @@ button{font-family:inherit}
 .r.in{opacity:1;transform:none}
 
 /* ══ 3 초대 멘트 ══ */
-#invite{background-image:url('assets/bg-stars.jpg');background-color:#2E1E40}
-#invite::before{background:linear-gradient(180deg,rgba(28,16,38,.72),rgba(28,16,38,.58))}
+#invite{
+  background:
+    url('assets/frame-invite-top.jpg') center top/100% auto no-repeat,
+    url('assets/frame-invite-bottom.jpg') center bottom/100% auto no-repeat,
+    linear-gradient(180deg,#242138 0%,#332A49 50%,#3F304A 100%);
+  padding-top:calc(min(100vw,480px) * .1691 + 26px);
+  padding-bottom:calc(min(100vw,480px) * .1691 + 26px)}
+#invite::before{background:none}
 #invite .label{color:var(--gold-hi)}
 .verse{margin:0;font-family:var(--serif);font-size:17px;line-height:2.15;
   color:#FBF3E4;font-weight:500;letter-spacing:-.02em;
@@ -197,16 +214,23 @@ button{font-family:inherit}
 
 /* ══ 5 교회 소개 ══ */
 #about{background-image:url('assets/bg-church.jpg');background-color:#E9DEF0}
-#about::before{background:linear-gradient(180deg,rgba(251,245,234,.82),rgba(251,245,234,.9))}
+#about::before{background:linear-gradient(180deg,rgba(251,245,234,.52),rgba(251,245,234,.72))}
 .about-en{font-family:var(--deco);font-size:16px;letter-spacing:.2em;color:var(--gold-dk);
   margin-top:16px}
 .about .claim{margin:12px 0 0;font-family:var(--serif);font-size:17px;font-weight:700;
   color:var(--ink);letter-spacing:-.03em}
-.about p{margin:16px auto 0;max-width:350px;font-size:14.5px;color:var(--body);line-height:2}
+.about p{margin:16px auto 0;max-width:350px;font-size:14.5px;color:var(--body);line-height:2;
+  text-shadow:0 1px 8px rgba(255,255,255,.85)}
 
 /* ══ 6 프로그램 ══ */
-#program{background-image:url('assets/bg-program.jpg');background-color:#F3E7DA}
-#program::before{background:linear-gradient(180deg,rgba(252,246,236,.88),rgba(250,242,230,.94))}
+#program{
+  background:
+    url('assets/frame-program-top.jpg') center top/100% auto no-repeat,
+    url('assets/frame-program-bottom.jpg') center bottom/100% auto no-repeat,
+    linear-gradient(180deg,#F9E5E0 0%,#FBF0E6 50%,#F6E3DD 100%);
+  padding-top:calc(min(100vw,480px) * .1794 + 20px);
+  padding-bottom:calc(min(100vw,480px) * .1794 + 20px)}
+#program::before{background:none}
 .feature{margin-top:26px;padding:24px 20px;text-align:left;background:rgba(255,255,255,.72);
   border:1px solid var(--line);box-shadow:0 10px 30px rgba(74,50,64,.1)}
 .feature .tag{display:inline-block;margin-bottom:12px;padding:3px 10px;font-size:11px;
@@ -236,9 +260,10 @@ button{font-family:inherit}
 
 /* ══ 7 오시는 길 ══ */
 #location{background-image:url('assets/bg-location.jpg');background-color:#EDE3F2}
-#location::before{background:linear-gradient(180deg,rgba(251,245,234,.84),rgba(251,245,234,.92))}
+#location::before{background:linear-gradient(180deg,rgba(251,245,234,.48),rgba(251,245,234,.68))}
 .addr{margin:24px 0 0;font-family:var(--serif);font-size:16.5px;font-weight:700;
-  color:var(--ink);line-height:1.85;letter-spacing:-.02em}
+  color:var(--ink);line-height:1.85;letter-spacing:-.02em;
+  text-shadow:0 1px 10px rgba(255,255,255,.9)}
 .addr .sub{display:block;margin-top:8px;font-family:var(--sans);font-size:13.5px;
   font-weight:400;color:var(--soft)}
 .pair{display:flex;gap:10px;margin-top:20px}
@@ -246,7 +271,7 @@ button{font-family:inherit}
 
 /* ══ 8 신청 폼 ══ */
 #rsvp{background-image:url('assets/bg-rsvp.jpg');background-color:#E8DCEF}
-#rsvp::before{background:linear-gradient(180deg,rgba(251,245,234,.9),rgba(251,245,234,.96))}
+#rsvp::before{background:linear-gradient(180deg,rgba(251,245,234,.7),rgba(251,245,234,.88))}
 form{margin-top:24px;text-align:left}
 .field{margin-bottom:17px}
 .field label{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:7px}
