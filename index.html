@@ -340,6 +340,11 @@ details .body ul{margin:8px 0 0;padding-left:15px}
 .btn:hover{filter:brightness(1.07)}
 .btn:active{transform:translateY(1px)}
 .btn.slim{width:auto;min-width:220px;margin:0 auto;padding:14px 32px;font-size:15px}
+body.rsvp-done .btn.js-cta{
+  background:linear-gradient(176deg,#8A7148 0%,#5C4A2D 60%,#4A3A22 100%);
+  color:#EFE3C6;box-shadow:none}
+body.rsvp-done .btn.js-cta::before{content:'¹3';margin-right:.45em;color:#F3E4BD}
+body.rsvp-done .btn.js-cta:hover{filter:none}
 .btn.line{color:var(--gold-hi);background:transparent;border:1px solid var(--line);
   font-family:var(--sans);font-size:13.5px;font-weight:600;padding:14px 10px}
 .btn.line:hover{background:rgba(227,185,100,.14);filter:none}
@@ -643,7 +648,7 @@ body.locked .fab{transform:translate(-50%,130%)}
         </div>
       </details>
 
-      <div style="margin-top:24px"><button type="submit" class="btn">연회 초대에 응하기</button></div>
+      <div style="margin-top:24px"><button type="submit" class="btn js-cta">연회 초대에 응하기</button></div>
     </form>
 
     <ul class="notes r">
@@ -661,7 +666,7 @@ body.locked .fab{transform:translate(-50%,130%)}
 </div>
 
 <div class="fab" id="fab">
-  <button type="button" class="btn" id="fabBtn">연회 초대에 응하기</button>
+  <button type="button" class="btn js-cta" id="fabBtn">연회 초대에 응하기</button>
 </div>
 
 <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
@@ -793,6 +798,15 @@ body.locked .fab{transform:translate(-50%,130%)}
 
   /* 폼 : 검증만 하고 어디로도 보내지 않는다 */
   var form = $('rsvpForm'), phone = $('f-phone');
+  var RSVP_KEY = 'agape-rsvp-done';
+
+  function markDone(){
+    document.body.classList.add('rsvp-done');
+    [].forEach.call(document.querySelectorAll('.js-cta'), function(b){
+      b.textContent = '신청 완료';
+    });
+  }
+  try { if (localStorage.getItem(RSVP_KEY)) markDone(); } catch (e) {}
   phone.addEventListener('input', function(){ phone.value = formatPhone(phone.value); });
 
   function paint(k, msg){
@@ -821,6 +835,9 @@ body.locked .fab{transform:translate(-50%,130%)}
         })
       }).catch(function(){});
     }
+
+    try { localStorage.setItem(RSVP_KEY, '1'); } catch (e) {}
+    markDone();
 
     $('done').classList.add('open');
     $('doneClose').focus();
