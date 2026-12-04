@@ -111,11 +111,12 @@ button{font-family:inherit}
   text-transform:uppercase;white-space:nowrap}
 .topbar .day{font-family:var(--deco);font-size:12px;letter-spacing:.12em;color:var(--gold-hi);
   white-space:nowrap}
-.bgm{position:absolute;right:14px;top:50%;margin-top:-16px;width:32px;height:32px;
-  display:none;place-items:center;cursor:pointer;background:transparent;
+/* 상단바 글자와 겹치지 않게 상단바 바로 아래 오른쪽에 띄운다 */
+.bgm{position:absolute;right:12px;top:calc(100% + 10px);width:32px;height:32px;
+  display:none;place-items:center;cursor:pointer;background:rgba(43,23,38,.82);
   border:1px solid rgba(199,154,75,.5);color:var(--gold-hi)}
 .bgm.ready{display:grid}
-.bgm[aria-pressed=true]{background:rgba(199,154,75,.22)}
+.bgm[aria-pressed=true]{background:rgba(77,52,46,.92)}
 .bgm i{display:inline-block;width:2px;height:5px;margin:0 1px;background:currentColor;
   vertical-align:middle}
 .bgm[aria-pressed=true] i{animation:eq .9s ease-in-out infinite}
@@ -878,6 +879,7 @@ body.locked .fab{transform:translate(-50%,130%)}
   bgm.volume = 0;
   bgm.addEventListener('loadedmetadata', function(){ bgmBtn.classList.add('ready'); });
   bgm.addEventListener('error', function(){ bgmBtn.classList.remove('ready'); });
+  if (bgm.readyState >= 1) bgmBtn.classList.add('ready');   /* 스크립트보다 먼저 로드된 경우 */
   function fadeTo(target){
     clearInterval(bgm._fade);
     var step = (target - bgm.volume) / 18;
