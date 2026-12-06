@@ -83,7 +83,8 @@ button{font-family:inherit}
   align-items:center;justify-content:flex-start;text-align:center;
   /* 글 시작 위치 : 12-07 Brian 요청으로 그림과 덜 겹치게 10% 내림 (390폭 기준 59px -> 111px) */
   padding:calc(min(100vw,480px) * .285 + env(safe-area-inset-top)) 22px 10px;
-  background:url('assets/bg-hero.jpg?v=c5b39f81') center/100% 100% no-repeat,#4A3A52}
+  background:linear-gradient(180deg,rgba(47,38,58,0) calc(100% - 80px),#2F263A),
+    url('assets/bg-hero.jpg?v=c5b39f81') center/100% 100% no-repeat,#4A3A52}
 .hero>*{position:relative;z-index:1}
 .title-logo{width:min(94%,400px);margin:0 auto;
   filter:drop-shadow(0 3px 14px rgba(43,23,38,.45));
@@ -109,7 +110,9 @@ button{font-family:inherit}
 .go .hv:nth-of-type(3){transition-delay:.72s}
 .go .hv:nth-of-type(4){transition-delay:.86s}
 
-/* ══ 섹션 공통 ══ */
+/* ══ 섹션 공통 ══
+   구역 사이 잇기(12-07) : 경계 양쪽이 같은 색에서 만나게 각 구역 위·아래에 그라데이션을 깐다.
+   밤(첫 화면·초대 멘트) -> 새벽(교회·프로그램·오시는 길·신청) -> 자주(꼬리말) 순서로 톤이 이어진다 */
 .sec{position:relative;padding-top:74px;padding-bottom:74px;text-align:center;
   background-size:100% auto;background-position:center top;background-repeat:no-repeat;
   overflow:hidden}
@@ -141,6 +144,7 @@ button{font-family:inherit}
 /* ══ 3 초대 멘트 + 인용구 : bg-invite 한 장을 위·띠·아래로 나눠 멘트 길이만큼 늘린다 (make_frames.py) ══ */
 #invite{
   background:
+    linear-gradient(180deg,rgba(186,161,179,0) calc(100% - 50px),#BAA1B3),
     url('assets/frame-invite-top.jpg?v=bb2b77bc') center top/100% auto no-repeat,
     url('assets/frame-invite-bottom.jpg?v=3642d87f') center bottom/100% auto no-repeat,
     #262135;
@@ -159,7 +163,8 @@ button{font-family:inherit}
 
 /* ══ 5 교회 소개 ══ */
 #about{background-image:url('assets/bg-church.jpg?v=3d6f3c40');background-color:#E9DEF0}
-#about::before{background:linear-gradient(180deg,rgba(251,245,234,.52),rgba(251,245,234,.72))}
+#about::before{background:linear-gradient(180deg,#BAA1B3 0,rgba(251,245,234,.52) 80px,
+  rgba(251,245,234,.72) calc(100% - 70px),#C6A3C5 100%)}   /* 3 교회 소개 -> 프로그램 : 카드 바깥 보라로 */
 .about-en{font-family:var(--deco);font-size:16px;letter-spacing:.2em;color:var(--gold-dk);
   margin-top:16px}
 .about .claim{margin:12px auto 0;font-family:var(--serif);font-size:17px;font-weight:700;
@@ -170,6 +175,7 @@ button{font-family:inherit}
 /* ══ 6 프로그램 : 카드(bg-program) 안에 전부 넣는다. 가운데 띠만 늘어난다 (make_frames.py) ══ */
 #program{
   background:
+    linear-gradient(180deg,rgba(181,163,181,0) calc(100% - 60px),#B5A3B5),
     url('assets/frame-program-top.jpg?v=60c7cf11') center top/100% auto no-repeat,
     url('assets/frame-program-bottom.jpg?v=f08b3e85') center bottom/100% auto no-repeat,
     #F8EBE4;
@@ -206,7 +212,7 @@ button{font-family:inherit}
 
 /* ══ 7 오시는 길 ══ */
 #location{background-image:url('assets/bg-location.jpg?v=bdc22121');background-color:#EDE3F2}
-#location::before{background:linear-gradient(180deg,rgba(251,245,234,.48),rgba(251,245,234,.68))}
+#location::before{background:linear-gradient(180deg,#B5A3B5 0,rgba(251,245,234,.48) 40px,rgba(251,245,234,.68))}
 /* 지도로 빈 곳을 채운다. 내용이 길어지면 그림이 같이 늘어나 아래 빈 띠가 생기지 않는다 */
 #location{background-size:100% 100%;padding-bottom:calc(min(100vw,480px) * .3)}
 .map{display:block;width:100%;height:210px;margin-top:20px;border:1px solid rgba(154,120,56,.5);
@@ -221,7 +227,7 @@ button{font-family:inherit}
 
 /* ══ 8 신청 폼 ══ */
 #rsvp{background-image:url('assets/bg-rsvp.jpg?v=42b524e7');background-color:#E8DCEF}
-#rsvp::before{background:linear-gradient(180deg,rgba(251,245,234,.7),rgba(251,245,234,.88))}
+#rsvp::before{background:linear-gradient(180deg,rgba(251,245,234,.7),rgba(251,245,234,.88) calc(100% - 70px),#7E6175)}
 form{margin-top:24px;text-align:left}
 .field{margin-bottom:17px}
 .field label{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:7px}
@@ -294,7 +300,7 @@ body.rsvp-done .btn.js-cta:hover{background:#8E8490}
 body.rsvp-done.rebooking .btn.js-cta{background:var(--plum);cursor:pointer}
 body.rsvp-done.rebooking .btn.js-cta:hover{background:#3E2236}
 
-footer{padding:40px 0 132px;text-align:center;background:var(--plum)}
+footer{padding:40px 0 132px;text-align:center;background:linear-gradient(180deg,#7E6175,var(--plum) 60px)}
 footer .en{font-family:var(--deco);font-size:12px;letter-spacing:.3em;color:var(--gold)}
 footer .sub{margin-top:8px;font-size:12px;color:#8A7184}
 
