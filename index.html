@@ -37,7 +37,8 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#1B0F18;color:var(--body);
   font-family:var(--sans);font-size:15px;line-height:1.75;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  word-break:keep-all;overflow-wrap:break-word}   /* 한글 단어 중간에서 줄이 바뀌지 않게 */
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
@@ -66,26 +67,22 @@ button{font-family:inherit}
   border:1px solid rgba(199,154,75,.5);color:var(--gold-hi)}
 .bgm.ready{display:grid}
 .bgm[aria-pressed=true]{background:rgba(77,52,46,.92)}
-.bgm i{display:inline-block;width:2px;height:5px;margin:0 1px;background:currentColor;
-  vertical-align:middle}
-.bgm[aria-pressed=true] i{animation:eq .9s ease-in-out infinite}
-.bgm[aria-pressed=true] i:nth-child(2){animation-delay:.15s}
-.bgm[aria-pressed=true] i:nth-child(3){animation-delay:.3s}
-@keyframes eq{0%,100%{height:4px}50%{height:12px}}
+/* 스피커 아이콘 : 꺼짐 = X, 켜짐 = 음파 */
+.bgm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.bgm .on,.bgm[aria-pressed=true] .off{display:none}
+.bgm[aria-pressed=true] .on{display:block}
 .progress{position:fixed;top:0;left:50%;transform:translateX(-50%);
   width:0;max-width:var(--w);height:2px;z-index:41;
   background:linear-gradient(90deg,var(--gold-dk),var(--gold-hi))}
 
 /* ══ 1 히어로 : 첫 화면에 타이틀·일시·버튼이 모두 보인다 ══ */
+/* 그림(테두리 포함) 한 장이 첫 화면을 꽉 채운다. 글이 길어지면 그림이 같이 늘어나 빈 띠가 생기지 않는다 */
 .hero{position:relative;display:flex;flex-direction:column;
-  min-height:calc(min(100vw,480px) * 1.3312 + 56px);
+  min-height:calc(min(100vw,480px) * 1.3312);
   align-items:center;justify-content:center;text-align:center;
-  padding:calc(60px + env(safe-area-inset-top)) 22px 30px;
-  background:url('assets/bg-hero.jpg?v=c5b39f81') center top/100% auto no-repeat,#E2D3E7}
-/* 배경이 끝나는 자리에서 크림색으로 자연스럽게 넘긴다 */
-.hero::after{content:'';position:absolute;left:0;right:0;
-  top:calc(min(100vw,480px) * 1.3312 - 70px);height:70px;
-  background:linear-gradient(180deg,rgba(226,211,231,0),#E2D3E7 72%)}
+  padding:calc(52px + env(safe-area-inset-top)) 22px 34px;
+  background:url('assets/bg-hero.jpg?v=c5b39f81') center/100% 100% no-repeat,#4A3A52}
 .hero>*{position:relative;z-index:1}
 .title-logo{width:min(94%,400px);margin:0 auto;
   filter:drop-shadow(0 3px 14px rgba(43,23,38,.45));
@@ -164,7 +161,7 @@ button{font-family:inherit}
 #about::before{background:linear-gradient(180deg,rgba(251,245,234,.52),rgba(251,245,234,.72))}
 .about-en{font-family:var(--deco);font-size:16px;letter-spacing:.2em;color:var(--gold-dk);
   margin-top:16px}
-.about .claim{margin:12px 0 0;font-family:var(--serif);font-size:17px;font-weight:700;
+.about .claim{margin:12px auto 0;font-family:var(--serif);font-size:17px;font-weight:700;
   color:var(--ink);letter-spacing:-.03em}
 .about p{margin:16px auto 0;max-width:350px;font-size:14.5px;color:var(--body);line-height:2;
   text-shadow:0 1px 8px rgba(255,255,255,.85)}
@@ -180,36 +177,39 @@ button{font-family:inherit}
           calc(min(100vw,480px) * .2 + 10px)}
 #program::before{top:calc(min(100vw,480px) * .1794 - 1px);bottom:calc(min(100vw,480px) * .3236 - 1px);
   background:url('assets/frame-program-mid.jpg?v=0e52e734') center top/100% auto repeat-y}
-/* 박스 4개 : 2 x 2 */
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;text-align:left}
-.ritem{display:flex;flex-direction:column;background:rgba(255,255,255,.74);
+/* 메인 프로그램 : 박스 없이 가운데, 금색 선 사이에 강조 */
+.pmain{margin-top:20px;padding:18px 4px;
+  border-top:1px solid rgba(154,120,56,.45);border-bottom:1px solid rgba(154,120,56,.45)}
+.pmain .tag{display:inline-block;padding:3px 10px;font-size:11px;letter-spacing:.08em;
+  color:#FFF8E8;background:var(--gold-dk)}
+.pmain h3{margin:12px 0 0;font-family:var(--serif);font-size:17.5px;font-weight:700;
+  line-height:1.65;color:var(--ink);letter-spacing:-.035em}
+.pmain p{margin:10px 0 0;font-size:13.5px;color:var(--body);line-height:1.8}
+/* 나머지 3개 : 가로로 긴 박스 3줄 */
+.plist{display:grid;gap:9px;margin-top:20px;text-align:left}
+.ritem{display:flex;align-items:stretch;background:rgba(255,255,255,.74);
   border:1px solid var(--line);box-shadow:0 6px 18px rgba(74,50,64,.08);
   opacity:0;transform:translateY(24px);
   transition:opacity .8s var(--e),transform .8s var(--e)}
 .ritem.in{opacity:1;transform:none}
-.ritem .ph{position:relative;flex:1;min-height:92px;overflow:hidden;border-bottom:1px solid var(--line);
+.ritem .ph{position:relative;flex:none;width:74px;min-height:68px;overflow:hidden;
+  border-right:1px solid var(--line);
   background:linear-gradient(170deg,rgba(255,255,255,.9),rgba(243,230,214,.85));
   display:grid;place-items:center}
 .ritem .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ritem .ph svg{width:32px;height:32px;stroke:var(--gold-dk);fill:none;stroke-width:1;opacity:.9}
-.ritem .txt{padding:10px 11px 12px}
-.ritem b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);
-  line-height:1.5;letter-spacing:-.03em}
-.ritem small{display:block;margin-top:3px;font-size:12px;color:var(--soft)}
-/* 메인 프로그램 박스 : 글만 */
-.ritem.main{padding:13px 12px 14px}
-.ritem.main .tag{align-self:flex-start;margin-bottom:9px;padding:3px 8px;font-size:10.5px;
-  letter-spacing:.04em;color:#FFF8E8;background:var(--gold-dk)}
-.ritem.main h3{margin:0;font-family:var(--serif);font-size:14px;font-weight:700;
-  line-height:1.6;color:var(--ink);letter-spacing:-.04em;word-break:keep-all}
-.ritem.main p{margin:8px 0 0;font-size:12px;color:var(--soft);line-height:1.7;word-break:keep-all}
+.ritem .ph svg{width:28px;height:28px;stroke:var(--gold-dk);fill:none;stroke-width:1;opacity:.9}
+.ritem .txt{align-self:center;padding:11px 14px}
+.ritem b{display:block;font-size:14.5px;font-weight:700;color:var(--ink);
+  line-height:1.45;letter-spacing:-.03em}
+.ritem small{display:block;margin-top:2px;font-size:12.5px;color:var(--soft)}
 
 /* ══ 7 오시는 길 ══ */
 #location{background-image:url('assets/bg-location.jpg?v=bdc22121');background-color:#EDE3F2}
 #location::before{background:linear-gradient(180deg,rgba(251,245,234,.48),rgba(251,245,234,.68))}
-/* 내용을 액자 가운데로. 아래쪽 등불·촛불 장식은 비워 둔다 */
-#location{display:flex;flex-direction:column;justify-content:center;
-  padding-bottom:calc(min(100vw,480px) * .5)}
+/* 지도로 빈 곳을 채운다. 내용이 길어지면 그림이 같이 늘어나 아래 빈 띠가 생기지 않는다 */
+#location{background-size:100% 100%;padding-bottom:calc(min(100vw,480px) * .3)}
+.map{display:block;width:100%;height:210px;margin-top:20px;border:1px solid rgba(154,120,56,.5);
+  box-shadow:0 8px 22px rgba(74,50,64,.16);background:#EFE7EC}
 .addr{margin:24px 0 0;font-family:var(--serif);font-size:16.5px;font-weight:700;
   color:var(--ink);line-height:1.85;letter-spacing:-.02em;
   text-shadow:0 1px 10px rgba(255,255,255,.9)}
@@ -348,7 +348,8 @@ footer .sub{margin-top:8px;font-size:12px;color:#8A7184}
   <div class="en">Agape Lord's Love</div>
   <div class="day">2026. 12. 25 Christmas Day</div>
   <button class="bgm" id="bgmBtn" aria-pressed="false" aria-label="배경음악 켜기">
-    <i></i><i></i><i></i>
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg>
   </button>
 </div>
 
@@ -409,32 +410,33 @@ footer .sub{margin-top:8px;font-size:12px;color:#8A7184}
       <h2 class="stitle chars">프로그램 소개</h2>
     </div>
 
-    <div class="pgrid">
-      <div class="ritem main">
-        <span class="tag">메인 프로그램</span>
-        <h3>&lt;오래된 예언의 주인공을 찾아서, 어느 날, 예수님이 내게 찾아왔다.&gt;</h3>
-        <p>교회 최초 로맨스판타지 그림자 연극과 예수님에 대해 더 알 수 있는 도슨트</p>
-      </div>
+    <div class="pmain r">
+      <span class="tag">메인 프로그램</span>
+      <h3>&lt;오래된 예언의 주인공을 찾아서,<br>어느 날, 예수님이 내게 찾아왔다.&gt;</h3>
+      <p>교회 최초 로맨스판타지 그림자 연극과<br>예수님에 대해 더 알 수 있는 도슨트</p>
+    </div>
+
+    <div class="plist">
       <div class="ritem">
         <div class="ph">
           <img src="assets/program-lucky.jpg" alt="" onerror="this.remove()" loading="lazy">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12"/><path d="M3 13h18M12 9v12"/><path d="M12 9S9.4 4.6 7.2 5.6 8.6 9 12 9zm0 0s2.6-4.4 4.8-3.4S15.4 9 12 9z"/></svg>
         </div>
-        <div class="txt"><b>레크레이션 &amp;<br>럭키드로우</b><small>함께 즐기는 시간</small></div>
+        <div class="txt"><b>레크레이션 &amp; 럭키드로우</b><small>함께 즐기는 시간</small></div>
       </div>
       <div class="ritem">
         <div class="ph">
           <img src="assets/program-photo.jpg" alt="" onerror="this.remove()" loading="lazy">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7.5" width="19" height="12.5"/><circle cx="12" cy="14" r="3.4"/><path d="M8.6 7.5l1.5-2.4h3.8l1.5 2.4"/></svg>
         </div>
-        <div class="txt"><b>유럽풍 교회<br>크리스마스 포토존</b><small>인생샷 한 장</small></div>
+        <div class="txt"><b>유럽풍 교회 크리스마스 포토존</b><small>인생샷 한 장</small></div>
       </div>
       <div class="ritem">
         <div class="ph">
           <img src="assets/program-tea.jpg" alt="" onerror="this.remove()" loading="lazy">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5h12v5.5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M16.5 11h2a2.1 2.1 0 0 1 0 4.2h-2"/><path d="M8.5 6.4c0-1 .9-1.1.9-2M12 6.4c0-1 .9-1.1.9-2"/></svg>
         </div>
-        <div class="txt"><b>따뜻한 차와<br>디저트와 즐기는 다과</b><small>쉼과 나눔</small></div>
+        <div class="txt"><b>따뜻한 차와 디저트와 즐기는 다과</b><small>쉼과 나눔</small></div>
       </div>
     </div>
   </section>
@@ -456,6 +458,10 @@ footer .sub{margin-top:8px;font-size:12px;color:#8A7184}
         주차 : <a href="https://naver.me/5OljaHWG" target="_blank" rel="noopener"
         style="text-decoration:underline">신성그린 주차장</a>에 세우고 도보 100m</span>
       </p>
+      <!-- 좌표는 네이버 장소 19263792 (아가페주사랑교회, 까치로74번길 89-11) 에서 가져옴 -->
+      <iframe class="map" title="아가페주사랑교회 위치 지도" loading="lazy"
+              src="https://maps.google.com/maps?q=37.5140159,126.8101855&amp;hl=ko&amp;z=16&amp;output=embed"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
       <div class="pair">
         <button type="button" class="btn line" id="copyAddr">주소 복사</button>
         <a class="btn line" id="mapLink" href="https://map.naver.com/p/entry/place/19263792"
