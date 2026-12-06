@@ -38,7 +38,6 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#1B0F18;color:var(--body);
   font-family:var(--sans);font-size:15px;line-height:1.75;
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.locked{overflow:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
@@ -49,56 +48,6 @@ button{font-family:inherit}
 .shell{max-width:var(--w);margin:0 auto;position:relative;background:var(--cream);
   box-shadow:0 0 120px rgba(0,0,0,.8)}
 .pad{padding-left:24px;padding-right:24px}
-
-/* ══ 입장 : 황실 문 ══ */
-.gate{position:fixed;inset:0;z-index:90;perspective:1400px;
-  background:radial-gradient(90% 70% at 50% 42%,#3A0E1D 0%,#120408 72%)}
-.gate.open{pointer-events:none}
-.gate.gone{display:none}
-.leaf{position:absolute;top:0;bottom:0;width:50.4%;
-  background:
-    linear-gradient(180deg,transparent 15%,rgba(227,185,100,.16) 15%,transparent calc(15% + 1px)),
-    linear-gradient(180deg,transparent 85%,rgba(227,185,100,.16) 85%,transparent calc(85% + 1px)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E3B964' stroke-opacity='.07' stroke-width='.8'%3E%3Cpath d='M28 7c5.5 6.5 5.5 10.5 0 14-5.5-3.5-5.5-7.5 0-14zM28 49c-5.5-6.5-5.5-10.5 0-14 5.5 3.5 5.5 7.5 0 14z'/%3E%3Cpath d='M7 28c6.5-5.5 10.5-5.5 14 0-3.5 5.5-7.5 5.5-14 0zM49 28c-6.5 5.5-10.5 5.5-14 0 3.5-5.5 7.5-5.5 14 0z'/%3E%3Ccircle cx='28' cy='28' r='1.8'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(180deg,#4B1324 0%,#2C0B16 46%,#3F101E 100%);
-  transition:transform 1.75s cubic-bezier(.62,.02,.2,1)}
-.leaf.l{left:0;transform-origin:left center;
-  box-shadow:inset 0 0 90px rgba(0,0,0,.8),inset -3px 0 14px rgba(227,185,100,.3);
-  border-right:1px solid rgba(227,185,100,.65)}
-.leaf.r{right:0;transform-origin:right center;
-  box-shadow:inset 0 0 90px rgba(0,0,0,.8),inset 3px 0 14px rgba(227,185,100,.3);
-  border-left:1px solid rgba(227,185,100,.65)}
-.gate.open .leaf.l{transform:rotateY(-104deg)}
-.gate.open .leaf.r{transform:rotateY(104deg)}
-.leaf::before{content:'';position:absolute;inset:22px 18px;border:1px solid rgba(227,185,100,.45)}
-.leaf::after{content:'';position:absolute;inset:32px 28px;border:1px solid rgba(227,185,100,.2)}
-.knob{position:absolute;top:62%;width:26px;height:26px;margin-top:-13px;
-  border:2px solid #E3B964;border-radius:50%;box-shadow:0 0 16px rgba(227,185,100,.5)}
-.knob::after{content:'';position:absolute;left:50%;top:-11px;width:2px;height:12px;
-  margin-left:-1px;background:#E3B964}
-.leaf.l .knob{right:20px}
-.leaf.r .knob{left:20px}
-.arch-deco{position:absolute;top:13%;width:150px;height:110px;margin-top:26px;
-  stroke:rgba(227,185,100,.5);fill:none;stroke-width:1.1}
-.leaf.l .arch-deco{right:-1px}
-.leaf.r .arch-deco{left:-1px}
-.gate-mid{position:absolute;left:0;right:0;top:30%;display:grid;justify-items:center;
-  text-align:center;z-index:2;padding:0 30px;
-  transition:opacity .6s var(--e),transform .6s var(--e)}
-.gate.open .gate-mid{opacity:0;transform:scale(1.14)}
-.gate-mid .seal{width:66px;height:66px;margin:0 auto 20px;
-  opacity:0;transform:scale(.7) rotate(-24deg);animation:sealIn 1s var(--e) .15s forwards}
-@keyframes sealIn{to{opacity:1;transform:none}}
-.gate-mid .ko{font-family:var(--serif);font-size:19px;font-weight:700;color:#FBEAC2;
-  letter-spacing:-.03em;line-height:1.7;opacity:0;animation:fadeUp .9s var(--e) .5s forwards}
-.gate-mid .en{margin-top:10px;font-family:var(--deco);font-size:11px;letter-spacing:.4em;
-  color:#9A7838;text-transform:uppercase;opacity:0;animation:fadeUp .9s var(--e) .72s forwards}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.gate-skip{position:absolute;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));
-  z-index:3;padding:9px 14px;font-size:12px;color:#9A7838;background:transparent;
-  border:1px solid rgba(227,185,100,.26);cursor:pointer;
-  opacity:0;animation:fadeUp .8s var(--e) 1s forwards}
-.gate.open .gate-skip{opacity:0;transition:opacity .3s}
 
 /* ══ 상단바 ══ */
 .topbar{position:fixed;top:0;left:50%;transform:translateX(-50%);
@@ -352,7 +301,6 @@ footer .sub{margin-top:8px;font-size:12px;color:#8A7184}
 .fab{position:fixed;left:50%;bottom:0;z-index:45;width:100%;max-width:var(--w);
   transform:translate(-50%,0);padding:0 0 env(safe-area-inset-bottom);
   transition:transform .45s var(--e)}
-body.locked .fab{transform:translate(-50%,130%)}
 .fab .btn{padding:19px 17px}
 
 /* ══ 토스트 ══ */
@@ -391,35 +339,7 @@ body.locked .fab{transform:translate(-50%,130%)}
 }
 </style>
 </head>
-<body class="locked">
-
-<!-- 입장 : 황실 문 -->
-<div class="gate" id="gate">
-  <div class="leaf l">
-    <svg class="arch-deco" viewBox="0 0 150 110" aria-hidden="true">
-      <path d="M12 110V66A136 136 0 0 1 150 26"/>
-      <path d="M32 110V72A116 116 0 0 1 150 44"/>
-    </svg>
-    <div class="knob"></div>
-  </div>
-  <div class="leaf r">
-    <svg class="arch-deco" viewBox="0 0 150 110" aria-hidden="true">
-      <path d="M138 110V66A136 136 0 0 0 0 26"/>
-      <path d="M118 110V72A116 116 0 0 0 0 44"/>
-    </svg>
-    <div class="knob"></div>
-  </div>
-  <div class="gate-mid">
-    <svg class="seal" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="21" fill="#52152A" stroke="#E3B964" stroke-width="1.2"/>
-      <circle cx="24" cy="24" r="16" fill="none" stroke="#E3B964" stroke-opacity=".45"/>
-      <path d="M24 10l2.3 7.4L34 20l-7.7 2.4L24 38l-2.3-15.6L14 20l7.7-2.6z" fill="#E3B964"/>
-    </svg>
-    <p class="ko">초대장이 도착했습니다<br>연회의 문이 열립니다</p>
-    <p class="en">Agape Lord's Love · 2026</p>
-  </div>
-  <button type="button" class="gate-skip" id="gateSkip">바로 들어가기</button>
-</div>
+<body>
 
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="progress" id="progress"></div>
@@ -663,26 +583,8 @@ body.locked .fab{transform:translate(-50%,130%)}
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function(id){ return document.getElementById(id); };
 
-  /* ── 입장 : 문이 열린다 (같은 세션에서 다시 오면 생략) ── */
-  var gate = $('gate'), hero = $('hero'), opened = false;
-  var seen = (function(){ try { return sessionStorage.getItem('agape-gate'); } catch(e){ return null; } })();
-
-  function openGate(instant){
-    if (opened) return;
-    opened = true;
-    try { sessionStorage.setItem('agape-gate', '1'); } catch(e){}
-    document.body.classList.remove('locked');
-    hero.classList.add('go');
-    if (instant) { gate.classList.add('gone'); return; }
-    gate.classList.add('open');
-    setTimeout(function(){ gate.classList.add('gone'); }, 1900);
-  }
-  if (seen || reduce) { openGate(true); }
-  else {
-    setTimeout(function(){ openGate(false); }, 2300);
-    gate.addEventListener('click', function(){ openGate(false); });
-  }
-  $('gateSkip').addEventListener('click', function(e){ e.stopPropagation(); openGate(true); });
+  /* 첫 화면 : 그려진 다음 프레임에 타이틀·일시·버튼이 차례로 올라온다 */
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ $('hero').classList.add('go'); }); });
 
   /* 제목을 글자 단위로 */
   [].forEach.call(document.querySelectorAll('.chars'), function(el){
