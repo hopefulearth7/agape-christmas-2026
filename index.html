@@ -12,6 +12,7 @@
 <meta property="og:image" content="assets/share-card.jpg?v=4ce0386c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B1726'/%3E%3Cpath d='M16 3l2.1 8.4L26 14l-7.9 2.6L16 29l-2.1-12.4L6 14l7.9-2.6z' fill='%23C79A4B'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/share-card.jpg?v=4ce0386c">
+<link rel="preload" as="image" href="assets/bg-letter.jpg?v=355ae57c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
@@ -75,6 +76,44 @@ button{font-family:inherit}
 .progress{position:fixed;top:0;left:50%;transform:translateX(-50%);
   width:0;max-width:var(--w);height:2px;z-index:41;
   background:linear-gradient(90deg,var(--gold-dk),var(--gold-hi))}
+
+/* ══ 0 입장 : 초대장이 위아래로 열린다 (12-07 Brian 요청, 핀터레스트 커튼 영상 참고) ══ */
+/* 그림은 신청 완료 팝업과 같은 초대장(bg-letter). 반씩 나눠 들고 가운데 이음선에서 갈라진다 */
+body.locked{overflow:hidden}
+body.locked .fab{transform:translate(-50%,130%)}
+.cover{position:fixed;inset:0;z-index:90;cursor:pointer;
+  animation:coverSafe .6s 7s forwards}                 /* 스크립트가 죽어도 7초 뒤엔 걷힌다 */
+@keyframes coverSafe{to{opacity:0;visibility:hidden}}
+.cover.open{pointer-events:none}
+.cover.gone{display:none}
+.half{position:absolute;left:0;right:0;max-width:var(--w);margin:0 auto;height:50.1%;overflow:hidden;
+  transition:transform 1.55s cubic-bezier(.68,0,.18,1) .3s,box-shadow .4s .3s}
+.half.top{top:0}
+.half.bot{bottom:0}
+.half i{position:absolute;left:0;right:0;height:199.6%;
+  background:url('assets/bg-letter.jpg?v=355ae57c') center/cover no-repeat,#F3E6CC}
+.half.top i{top:0}
+.half.bot i{bottom:0}
+.cover.open .half.top{transform:translateY(-101%);box-shadow:0 18px 40px rgba(20,8,16,.55)}
+.cover.open .half.bot{transform:translateY(101%);box-shadow:0 -18px 40px rgba(20,8,16,.55)}
+/* 이음선 : 열리기 직전 금빛이 새어 나온다 */
+.seam{position:absolute;left:0;right:0;top:50%;max-width:var(--w);margin:-1px auto 0;height:2px;z-index:2;
+  background:linear-gradient(90deg,transparent,#FFE7AE 30%,#FFF6DE 50%,#FFE7AE 70%,transparent);
+  box-shadow:0 0 18px 4px rgba(255,214,140,.75);
+  opacity:0;transform:scaleX(.2);transition:opacity .35s,transform .5s var(--e)}
+.cover.open .seam{opacity:1;transform:none;animation:seamOff .5s .9s forwards}
+@keyframes seamOff{to{opacity:0}}
+.cover-msg{position:absolute;left:0;right:0;top:41%;z-index:3;text-align:center;padding:0 40px;
+  transition:opacity .4s,transform .5s var(--e)}
+.cover.open .cover-msg{opacity:0;transform:scale(1.06)}
+.cover-msg .ko{margin:0;font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.65;
+  color:#4A2419;letter-spacing:-.03em;animation:msgIn 1s var(--e) .2s both}
+.cover-msg .en{margin:12px 0 0;font-family:var(--deco);font-size:11.5px;font-weight:600;letter-spacing:.38em;
+  color:var(--gold-dk);text-transform:uppercase;animation:msgIn 1s var(--e) .45s both}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}}
+/* 열린 틈으로 첫 화면이 다가오듯 드러난다 */
+.hero{transition:transform 2.3s cubic-bezier(.2,.7,.2,1)}
+body.locked .hero{transform:scale(1.07)}
 
 /* ══ 1 히어로 : 첫 화면에 타이틀·일시·버튼이 모두 보인다 ══ */
 /* 그림(테두리 포함) 한 장이 첫 화면을 꽉 채운다. 글이 길어지면 그림이 같이 늘어나 빈 띠가 생기지 않는다 */
@@ -349,10 +388,26 @@ footer .sub{margin-top:8px;font-size:12px;color:#8A7184}
   .arch{stroke-dashoffset:0}
   .fab{transform:translate(-50%,0)}
   #snow{display:none}
+  /* '동작 줄이기' 폰에서도 초대장은 보여 주고, 갈라지는 대신 조용히 사라진다 */
+  .cover{transition:opacity .8s ease!important}
+  .cover.open{opacity:0}
+  .cover.open .half{transform:none}
+  body.locked .hero{transform:none}
 }
 </style>
 </head>
-<body>
+<body class="locked">
+
+<!-- 0 입장 : 초대장. 누르면 바로, 안 누르면 잠시 뒤 위아래로 열린다 -->
+<div class="cover" id="cover" aria-hidden="true">
+  <div class="half top"><i></i></div>
+  <div class="half bot"><i></i></div>
+  <div class="seam"></div>
+  <div class="cover-msg">
+    <p class="ko">당신에게<br>초대장이 도착했습니다</p>
+    <p class="en">Agape Lord's Love · 2026</p>
+  </div>
+</div>
 
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="progress" id="progress"></div>
@@ -603,8 +658,21 @@ footer .sub{margin-top:8px;font-size:12px;color:#8A7184}
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function(id){ return document.getElementById(id); };
 
-  /* 첫 화면 : 그려진 다음 프레임에 타이틀·일시·버튼이 차례로 올라온다 */
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ $('hero').classList.add('go'); }); });
+  /* 0 입장 : 초대장이 열리고 나서 타이틀·일시·버튼이 차례로 올라온다.
+     매번 보여 준다. 예전 문은 한 번 본 탭과 '동작 줄이기' 폰에서 건너뛰어 "모바일에서 안 나타난다"는 말을 들었다 */
+  var cover = $('cover'), opened = false;
+  function openCover(){
+    if (opened) return;
+    opened = true;
+    cover.classList.add('open');
+    setTimeout(function(){ document.body.classList.remove('locked'); $('hero').classList.add('go'); }, reduce ? 400 : 1000);
+    setTimeout(function(){ cover.classList.add('gone'); }, reduce ? 900 : 2000);
+  }
+  cover.addEventListener('click', openCover);
+  var letter = new Image();
+  letter.src = 'assets/bg-letter.jpg?v=355ae57c';
+  (letter.decode ? letter.decode() : Promise.resolve()).catch(function(){}).then(function(){ setTimeout(openCover, 2300); });
+  setTimeout(openCover, 5000);   // 그림이 늦게 와도 5초 안엔 열린다
 
   /* 제목을 글자 단위로 */
   [].forEach.call(document.querySelectorAll('.chars'), function(el){
