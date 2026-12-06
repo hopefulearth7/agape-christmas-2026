@@ -83,7 +83,8 @@ button{font-family:inherit}
   align-items:center;justify-content:flex-start;text-align:center;
   /* 글 시작 위치 : 12-07 Brian 요청으로 그림과 덜 겹치게 10% 내림 (390폭 기준 59px -> 111px) */
   padding:calc(min(100vw,480px) * .285 + env(safe-area-inset-top)) 22px 10px;
-  background:linear-gradient(180deg,rgba(47,38,58,0) calc(100% - 80px),#2F263A),
+  /* 아래 110px 에 걸쳐 초대 멘트 밤하늘 색으로 저물고, 맨 끝 10px 은 같은 색으로 덮어 테두리선 끝을 감춘다 */
+  background:linear-gradient(180deg,rgba(51,40,60,0) calc(100% - 110px),#33283C calc(100% - 10px)),
     url('assets/bg-hero.jpg?v=c5b39f81') center/100% 100% no-repeat,#4A3A52}
 .hero>*{position:relative;z-index:1}
 .title-logo{width:min(94%,400px);margin:0 auto;
@@ -97,9 +98,9 @@ button{font-family:inherit}
   text-shadow:0 1px 10px rgba(255,255,255,.75)}
 .hero-cta{margin-top:22px;width:min(100%,300px)}
 .cue{margin-top:18px;font-family:var(--deco);font-size:12px;font-weight:600;
-  letter-spacing:.3em;color:var(--plum);text-shadow:0 1px 8px rgba(255,255,255,.8)}
+  letter-spacing:.3em;color:var(--gold-hi);text-shadow:0 1px 8px rgba(0,0,0,.55)}   /* 어두워지는 자리라 금색 */
 .cue::after{content:'';display:block;width:1px;height:20px;margin:7px auto 0;
-  background:linear-gradient(180deg,var(--plum),transparent);
+  background:linear-gradient(180deg,var(--gold-hi),transparent);
   animation:drip 2.4s ease-in-out infinite}
 @keyframes drip{0%,100%{transform:scaleY(.5);opacity:.5}50%{transform:scaleY(1);opacity:1}}
 .hv{opacity:0;transform:translateY(16px);
@@ -144,6 +145,7 @@ button{font-family:inherit}
 /* ══ 3 초대 멘트 + 인용구 : bg-invite 한 장을 위·띠·아래로 나눠 멘트 길이만큼 늘린다 (make_frames.py) ══ */
 #invite{
   background:
+    linear-gradient(180deg,#33283C,rgba(51,40,60,0) 26px),   /* 첫 화면 끝 색에서 시작 */
     linear-gradient(180deg,rgba(186,161,179,0) calc(100% - 50px),#BAA1B3),
     url('assets/frame-invite-top.jpg?v=bb2b77bc') center top/100% auto no-repeat,
     url('assets/frame-invite-bottom.jpg?v=3642d87f') center bottom/100% auto no-repeat,
@@ -151,7 +153,8 @@ button{font-family:inherit}
   padding-top:calc(min(100vw,480px) * .1156 + 30px);
   padding-bottom:calc(min(100vw,480px) * .3523 + 34px)}
 #invite::before{top:calc(min(100vw,480px) * .1156 - 1px);bottom:calc(min(100vw,480px) * .3523 - 1px);
-  background:url('assets/frame-invite-mid.jpg?v=92cd4bb6') center top/100% auto repeat-y}
+  background:linear-gradient(180deg,#2C2438,rgba(44,36,56,0) 70px),   /* 위 조각 끝 색에서 바탕으로 풀린다 */
+    url('assets/frame-invite-mid.jpg?v=92cd4bb6') center top/100% auto repeat-y}
 #invite .label{color:var(--gold-hi)}
 .verse{margin:0;font-family:var(--serif);font-size:17px;line-height:2.15;
   color:#FBF3E4;font-weight:500;letter-spacing:-.02em;
@@ -295,12 +298,15 @@ body.rsvp-done.rebooking .field.f-docent select{background:#fff;color:var(--ink)
 .btn.line{color:var(--ink);background:#fff;border:1px solid rgba(110,85,102,.35);
   font-family:var(--sans);font-size:13.5px;font-weight:600;padding:14px 10px}
 .btn.line:hover{background:#F3ECF2}
+.form-submit{margin-top:22px}
+/* 신청 구역에 들어오면 떠 있는 버튼은 내려가고 폼 안 버튼을 쓴다 */
+.fab.away{transform:translate(-50%,130%)}
 body.rsvp-done .btn.js-cta{background:#8E8490;color:#FFF;cursor:default}
 body.rsvp-done .btn.js-cta:hover{background:#8E8490}
 body.rsvp-done.rebooking .btn.js-cta{background:var(--plum);cursor:pointer}
 body.rsvp-done.rebooking .btn.js-cta:hover{background:#3E2236}
 
-footer{padding:40px 0 132px;text-align:center;background:linear-gradient(180deg,#7E6175,var(--plum) 60px)}
+footer{padding:40px 0 calc(44px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(180deg,#7E6175,var(--plum) 60px)}
 footer .en{font-family:var(--deco);font-size:12px;letter-spacing:.3em;color:var(--gold)}
 footer .sub{margin-top:8px;font-size:12px;color:#8A7184}
 
@@ -546,6 +552,7 @@ footer .sub{margin-top:8px;font-size:12px;color:#8A7184}
           </ul>
         </div>
       </details>
+      <button type="submit" class="btn js-cta form-submit">연회 초대에 응하기</button>
     </form>
 
     <div class="callus r">
@@ -748,12 +755,12 @@ footer .sub{margin-top:8px;font-size:12px;color:#8A7184}
 
   form.addEventListener('submit', function(ev){ ev.preventDefault(); submitRsvp(); });
 
-  /* 폼이 화면에 들어와 있으면 바로 제출하고, 아니면 폼으로 먼저 데려간다 */
-  $('fabBtn').addEventListener('click', function(){
-    var r = rsvp.getBoundingClientRect();
-    if (r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.2) submitRsvp();
-    else goForm();
-  });
+  /* 떠 있는 버튼은 폼으로 데려가기만 한다. 신청 구역에 들어오면 내려가고, 제출은 폼 안 버튼으로 */
+  var fab = $('fab');
+  $('fabBtn').addEventListener('click', goForm);
+  function fabAway(){ fab.classList.toggle('away', rsvp.getBoundingClientRect().top < innerHeight * 0.8); }
+  addEventListener('scroll', fabAway, { passive: true });
+  fabAway();
 
   /* 도슨트 예약 변경 */
   $('rebookBtn').addEventListener('click', function(){
